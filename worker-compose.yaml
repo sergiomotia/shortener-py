@@ -12,9 +12,14 @@ containers:
     worker: package://state
     version: "0.23.5"
 
+  # Click history, in Postgres on iii cloud.
+  database:
+    worker: package://database
+    version: "0.6.8"
+
   shortener:
     worker: path://./shortener
-    start_after: [http, state]
+    start_after: [http, state, database]
     environment:
       # The address short links are written with: iii cloud sets IIICLOUD_URL on every deployment.
       BASE_URL: ${IIICLOUD_URL:-http://localhost:3111}
