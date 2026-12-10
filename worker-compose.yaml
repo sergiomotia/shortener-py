@@ -1,0 +1,20 @@
+# shortener: short links on iii's state worker, from a Python worker managed with uv.
+startup_timeout: 2m
+stop_timeout: 10s
+
+containers:
+  http:
+    worker: package://http
+    version: "0.23.7"
+
+  # Each code and the link it points to.
+  state:
+    worker: package://state
+    version: "0.23.5"
+
+  shortener:
+    worker: path://./shortener
+    start_after: [http, state]
+    environment:
+      # The address short links are written with: iii cloud sets IIICLOUD_URL on every deployment.
+      BASE_URL: ${IIICLOUD_URL:-http://localhost:3111}

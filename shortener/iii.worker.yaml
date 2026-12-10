@@ -1,0 +1,4 @@
+name: shortener
+description: Makes short links and redirects them.
+scripts:
+  start: uv run main.py

@@ -1,0 +1,12 @@
+[project]
+name = "shortener"
+version = "0.1.0"
+description = "Short links on iii's state worker."
+requires-python = ">=3.12"
+dependencies = [
+    "iii-sdk==0.27.1",
+]
+
+[tool.uv]
+# An application, not a library: uv installs its dependencies and never builds it.
+package = false
